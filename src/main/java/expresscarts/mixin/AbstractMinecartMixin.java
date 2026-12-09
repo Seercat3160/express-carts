@@ -2,7 +2,6 @@ package expresscarts.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import expresscarts.ExpressCartMarker;
-import expresscarts.entities.ExpressMinecart;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.entity.vehicle.VehicleEntity;

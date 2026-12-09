@@ -3,7 +3,7 @@ package expresscarts.items;
 import expresscarts.entities.ModEntityTypes;
 import net.minecraft.core.Registry;
 //? if >= 26.4
-//import net.minecraft.core.dispenser.DispenseBehaviorIds;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -28,10 +28,11 @@ public class ModItems {
     ) {
         return register(
                 id,
-                p -> new ExpressMinecartItem(type, p, polymerItem),
+                //~ if >= 26.4 '(type, p' -> '(p'
+                p -> new ExpressMinecartItem(p, polymerItem),
                 new Item.Properties().stacksTo(1)
                         //? if >= 26.4
-                        //.spawns(type).dispensed(DispenseBehaviorIds.MINECART)
+                        .spawns(type).dispensed(DispenseBehaviorIds.MINECART)
         );
     }
 

@@ -1,2 +1,2 @@
 - Updated to support Minecraft 26.4
-  - There's no particular reason to update the mod if you're on 26.3 or earlier.
+- Fixed suggestions for `/cconfig expresscarts blockSpeedMultipliers put` in singleplayer

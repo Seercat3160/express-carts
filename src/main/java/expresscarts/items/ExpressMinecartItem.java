@@ -19,9 +19,10 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 public class ExpressMinecartItem extends MinecartItem implements PolymerItem {
     private final Item polymerItem;
 
-    public ExpressMinecartItem(EntityType<? extends AbstractMinecart> type, Item.Properties properties, Item polymerItem) {
+    //~ if >= 26.4 'EntityType<? extends AbstractMinecart> type, Item.Properties properties' -> 'Item.Properties properties'
+    public ExpressMinecartItem(Item.Properties properties, Item polymerItem) {
         //~ if >= 26.4 'type, properties' -> 'properties'
-        super(type, properties);
+        super(properties);
         this.polymerItem = polymerItem;
     }
 

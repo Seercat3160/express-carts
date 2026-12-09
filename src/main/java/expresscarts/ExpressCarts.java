@@ -1,14 +1,14 @@
 package expresscarts;
 
 import dev.xpple.betterconfig.api.ModConfigBuilder;
+import dev.xpple.betterconfig.util.WrappedArgumentType;
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import expresscarts.config.BlockArgumentType;
 import expresscarts.config.BlockTypeAdapter;
-import expresscarts.entities.ExpressMinecart;
-import expresscarts.entities.ExpressMinecartChest;
 import expresscarts.entities.ModEntityTypes;
 import expresscarts.items.ModItems;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
@@ -17,17 +17,17 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.core.Registry;
+import net.minecraft.commands.arguments.ResourceArgument;
+import net.minecraft.core.Holder;
 //? if <= 26.3
-import net.minecraft.core.dispenser.MinecartDispenseItemBehavior;
+//import net.minecraft.core.dispenser.MinecartDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.*;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.DispenserBlock;
+//? if <= 26.3
+//import net.minecraft.world.level.block.DispenserBlock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,10 +39,28 @@ public class ExpressCarts implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ModMetadata metadata = FabricLoader.getInstance().getModContainer(ExpressCarts.MOD_ID).orElseThrow().getMetadata();
+        FabricLoader instance = FabricLoader.getInstance();
+        ModMetadata metadata = instance.getModContainer(ExpressCarts.MOD_ID).orElseThrow().getMetadata();
 
         new ModConfigBuilder<CommandSourceStack, CommandBuildContext>(ExpressCarts.MOD_ID, ExpressCartsConfig.class)
-                .registerTypeHierarchy(Block.class, new BlockTypeAdapter(), context -> new BlockArgumentType())
+                .registerTypeHierarchy(Block.class, new BlockTypeAdapter(), context -> {
+                    // The converted (wrapped) argument type only works on servers (not singleplayer), the native
+                    // argument type only works in singleplayer.
+                    // This does not break LAN connections to a singleplayer world because the /cconfig command is not
+                    // available to the remote players in this case.
+                    if (instance.getEnvironmentType() == EnvType.CLIENT) {
+                        return new BlockArgumentType();
+                    } else {
+                        //~ if >= 26.4 'context, Registries.BLOCK' -> 'Registries.BLOCK'
+                        return new WrappedArgumentType.Converted<>(ResourceArgument.resource(Registries.BLOCK)) {
+                            @Override
+                            //~ if >= 26.4 '<Block>' -> '<?>'
+                            public Block convert(Holder.Reference<?> nativeType) {
+                                return (Block) nativeType.value();
+                            }
+                        };
+                    }
+                })
                 .build();
 
         PolymerEntityUtils.registerType(ModEntityTypes.EXPRESS_MINECART_ENTITY);
@@ -52,16 +70,16 @@ public class ExpressCarts implements ModInitializer {
         ModItems.initialize();
 
         //? if <= 26.3 {
-        DispenserBlock.registerBehavior(ModItems.EXPRESS_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.EXPRESS_MINECART_ENTITY));
+        /*DispenserBlock.registerBehavior(ModItems.EXPRESS_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.EXPRESS_MINECART_ENTITY));
         DispenserBlock.registerBehavior(ModItems.EXPRESS_CHEST_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.EXPRESS_CHEST_MINECART_ENTITY));
-        //?}
+        *///?}
 
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("expresscarts").executes(context -> {
                 context.getSource().sendSuccess(() -> buildConfigurationMessage(metadata), false);
                 return 1;
-            }));
-        });
+            }))
+        );
 
         LOGGER.info("Express Carts ready!");
     }

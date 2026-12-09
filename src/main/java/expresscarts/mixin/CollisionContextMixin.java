@@ -2,7 +2,6 @@ package expresscarts.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import expresscarts.ExpressCartMarker;
-import expresscarts.entities.ExpressMinecart;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import org.spongepowered.asm.mixin.Mixin;

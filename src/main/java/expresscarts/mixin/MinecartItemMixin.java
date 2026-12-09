@@ -3,7 +3,6 @@ package expresscarts.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import expresscarts.ExpressCartMarker;
-import expresscarts.entities.ExpressMinecart;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.MinecartItem;
 import org.spongepowered.asm.mixin.Mixin;

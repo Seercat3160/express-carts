@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-//? >= 26.2
+//? if >= 26.2
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.vehicle.minecart.Minecart;
 import net.minecraft.world.item.Item;
@@ -23,9 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
-//? if < 26.1 {
-/*import xyz.nucleoid.packettweaker.PacketContext;
-*///?} else
+//~ if >= 26.1 'xyz.nucleoid.packettweaker' -> 'net.fabricmc.fabric.api.networking.v1.context'
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 public class ExpressMinecart extends Minecart implements PolymerEntity, MinecraftDisplayBlockCompat, ExpressCartMarker {
@@ -38,10 +36,8 @@ public class ExpressMinecart extends Minecart implements PolymerEntity, Minecraf
 
     @Override
     public EntityType<?> getPolymerEntityType(PacketContext context) {
-        //? if >=26.2 {
+        //~ if >=26.2 'EntityType' -> 'EntityTypes'
         return EntityTypes.MINECART;
-        //?} else
-        //return EntityType.MINECART;
     }
 
     @Override
@@ -57,10 +53,8 @@ public class ExpressMinecart extends Minecart implements PolymerEntity, Minecraf
     @Override
     public @NonNull BlockState getDefaultDisplayBlockState() {
         // Used so clients can see that this is different to a vanilla minecart.
-        //? if >= 26.2 {
+        //~ if >= 26.2 'Blocks.RED_CARPET' -> 'Blocks.CARPET.red()'
         return Blocks.CARPET.red().defaultBlockState();
-        //?} else
-        //return Blocks.RED_CARPET.defaultBlockState();
     }
 
     @Override

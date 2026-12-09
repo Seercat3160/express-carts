@@ -7,6 +7,7 @@ import expresscarts.config.BlockArgumentType;
 import expresscarts.config.BlockTypeAdapter;
 import expresscarts.entities.ExpressMinecart;
 import expresscarts.entities.ExpressMinecartChest;
+import expresscarts.entities.ModEntityTypes;
 import expresscarts.items.ModItems;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -17,6 +18,7 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
+//? if <= 26.3
 import net.minecraft.core.dispenser.MinecartDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.*;
@@ -35,22 +37,6 @@ public class ExpressCarts implements ModInitializer {
     public static final String MOD_ID = "expresscarts";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-    public static final EntityType<ExpressMinecart> EXPRESS_MINECART_ENTITY = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath(ExpressCarts.MOD_ID, "minecart"),
-            EntityType.Builder.of(ExpressMinecart::new, MobCategory.MISC).noLootTable()
-                    .sized(0.98F, 0.7F).passengerAttachments(0.1875F).clientTrackingRange(8)
-                    .build(ResourceKey.create(BuiltInRegistries.ENTITY_TYPE.key(),
-                            Identifier.fromNamespaceAndPath(ExpressCarts.MOD_ID, "minecart"))));
-
-    public static final EntityType<ExpressMinecartChest> EXPRESS_CHEST_MINECART_ENTITY = Registry.register(
-            BuiltInRegistries.ENTITY_TYPE,
-            Identifier.fromNamespaceAndPath(ExpressCarts.MOD_ID, "chest_minecart"),
-            EntityType.Builder.of(ExpressMinecartChest::new, MobCategory.MISC).noLootTable()
-                    .sized(0.98F, 0.7F).passengerAttachments(0.1875F).clientTrackingRange(8)
-                    .build(ResourceKey.create(BuiltInRegistries.ENTITY_TYPE.key(),
-                            Identifier.fromNamespaceAndPath(ExpressCarts.MOD_ID, "chest_minecart"))));
-
     @Override
     public void onInitialize() {
         ModMetadata metadata = FabricLoader.getInstance().getModContainer(ExpressCarts.MOD_ID).orElseThrow().getMetadata();
@@ -59,14 +45,16 @@ public class ExpressCarts implements ModInitializer {
                 .registerTypeHierarchy(Block.class, new BlockTypeAdapter(), context -> new BlockArgumentType())
                 .build();
 
-        PolymerEntityUtils.registerType(EXPRESS_MINECART_ENTITY);
-        PolymerEntityUtils.registerType(EXPRESS_CHEST_MINECART_ENTITY);
+        PolymerEntityUtils.registerType(ModEntityTypes.EXPRESS_MINECART_ENTITY);
+        PolymerEntityUtils.registerType(ModEntityTypes.EXPRESS_CHEST_MINECART_ENTITY);
         PolymerResourcePackUtils.addModAssets(ExpressCarts.MOD_ID);
 
         ModItems.initialize();
 
-        DispenserBlock.registerBehavior(ModItems.EXPRESS_MINECART, new MinecartDispenseItemBehavior(EXPRESS_MINECART_ENTITY));
-        DispenserBlock.registerBehavior(ModItems.EXPRESS_CHEST_MINECART, new MinecartDispenseItemBehavior(EXPRESS_CHEST_MINECART_ENTITY));
+        //? if <= 26.3 {
+        DispenserBlock.registerBehavior(ModItems.EXPRESS_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.EXPRESS_MINECART_ENTITY));
+        DispenserBlock.registerBehavior(ModItems.EXPRESS_CHEST_MINECART, new MinecartDispenseItemBehavior(ModEntityTypes.EXPRESS_CHEST_MINECART_ENTITY));
+        //?}
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("expresscarts").executes(context -> {
@@ -78,9 +66,12 @@ public class ExpressCarts implements ModInitializer {
         LOGGER.info("Express Carts ready!");
     }
 
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
+
     // TODO: improve this
     Component buildConfigurationMessage(ModMetadata metadata) {
-        // Ideally we'd have hover text on each config entry with the comment to explain what it does, but there's no public api for that in BetterConfig
         return Component.empty()
                 .append(Component.translatable(
                         "expresscarts.command.expresscarts",

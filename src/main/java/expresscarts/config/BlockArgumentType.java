@@ -6,6 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import dev.xpple.betterconfig.util.WrappedArgumentType;
+//~ if >= 26.4 'SharedSuggestionProvider' -> 'suggestions.SuggestionContext'
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -34,6 +35,7 @@ public class BlockArgumentType extends WrappedArgumentType<Block, Identifier> {
 
     @Override
     public <S> CompletableFuture<Suggestions> listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
+        //~ if >= 26.4 'SharedSuggestionProvider' -> 'SuggestionContext'
         return SharedSuggestionProvider.suggestResource(BuiltInRegistries.BLOCK.keySet(), builder);
     }
 }

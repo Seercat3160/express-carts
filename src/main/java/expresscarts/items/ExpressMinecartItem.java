@@ -13,15 +13,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MinecartItem;
 import net.minecraft.world.item.TooltipFlag;
 import org.jetbrains.annotations.Nullable;
-//? if < 26.1 {
-/*import xyz.nucleoid.packettweaker.PacketContext;
-*///?} else
+//~ if >= 26.1 'xyz.nucleoid.packettweaker' -> 'net.fabricmc.fabric.api.networking.v1.context'
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 public class ExpressMinecartItem extends MinecartItem implements PolymerItem {
     private final Item polymerItem;
 
     public ExpressMinecartItem(EntityType<? extends AbstractMinecart> type, Item.Properties properties, Item polymerItem) {
+        //~ if >= 26.4 'type, properties' -> 'properties'
         super(type, properties);
         this.polymerItem = polymerItem;
     }
@@ -32,26 +31,18 @@ public class ExpressMinecartItem extends MinecartItem implements PolymerItem {
     }
 
 
-    //? if < 26.1 {
-    /*@Override
-    public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context) {
-        ItemStack out = PolymerItemUtils.createItemStack(itemStack, tooltipType, context);
-    *///? } else {
     @Override
+    //~ if >= 26.1 'PacketContext context' -> 'PacketContext context, HolderLookup.Provider lookup'
     public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context, HolderLookup.Provider lookup) {
+        //~ if >= 26.1 'context' -> 'context, lookup'
         ItemStack out = PolymerItemUtils.createItemStack(itemStack, tooltipType, context, lookup);
-    //? }
         out.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         return out;
     }
 
-    //? if < 26.1 {
-    /*@Override
-    public @Nullable Identifier getPolymerItemModel(ItemStack stack, PacketContext context) {
-    *///? } else {
     @Override
+    //~ if >= 26.1 'PacketContext context' -> 'PacketContext context, HolderLookup.Provider lookup'
     public @Nullable Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
-    //? }
         if (PolymerResourcePackUtils.hasMainPack(context)) {
             return stack.get(DataComponents.ITEM_MODEL);
         } else {

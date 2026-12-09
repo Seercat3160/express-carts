@@ -24,11 +24,9 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.NonNull;
 
-//? >= 26.2
+//? if >= 26.2
 import net.minecraft.world.entity.EntityTypes;
-//? if < 26.1 {
-/*import xyz.nucleoid.packettweaker.PacketContext;
-*///?} else
+//~ if >= 26.1 'xyz.nucleoid.packettweaker' -> 'net.fabricmc.fabric.api.networking.v1.context'
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 
 public class ExpressMinecartChest extends MinecartChest implements PolymerEntity, MinecraftDisplayBlockCompat, ExpressCartMarker {
@@ -41,10 +39,8 @@ public class ExpressMinecartChest extends MinecartChest implements PolymerEntity
 
     @Override
     public EntityType<?> getPolymerEntityType(PacketContext context) {
-        //? if >=26.2 {
+        //~ if >= 26.2 'EntityType' -> 'EntityTypes'
         return EntityTypes.CHEST_MINECART;
-        //?} else
-        //return EntityType.CHEST_MINECART;
     }
 
     @Override

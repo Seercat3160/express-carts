@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import expresscarts.ExpressCartMarker;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
+import net.minecraft.world.flag.FeatureFlags;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -19,7 +20,12 @@ public abstract class ServerEntityMixin {
     // This is required because on the client, the minecarts use the old behaviour so it doesn't know what to do with
     // the special minecart movement packets.
     private boolean fakeDefaultController(Object obj, Operation<Boolean> original) {
-        boolean isExpressCart = obj instanceof AbstractMinecart cart && ExpressCartMarker.isExpressCart(cart);
-        return !isExpressCart && original.call(obj);
+        if (obj instanceof AbstractMinecart cart && ExpressCartMarker.isExpressCart(cart)) {
+            // If MINECART_IMPROVEMENTS is enabled, we should use the special packets.
+            // Otherwise, we cannot.
+            return cart.level().enabledFeatures().contains(FeatureFlags.MINECART_IMPROVEMENTS) && original.call(obj);
+        }
+
+        return original.call(obj);
     }
 }

@@ -1,2 +1,1 @@
-- Updated to support Minecraft 26.4
-- Fixed suggestions for `/cconfig expresscarts blockSpeedMultipliers put` in singleplayer
+- Fixed the lack of movement smoothing for Express Carts when the vanilla experimental minecart behaviour is enabled.

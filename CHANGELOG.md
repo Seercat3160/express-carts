@@ -1,1 +1,2 @@
 - Fixed the lack of movement smoothing for Express Carts when the vanilla experimental minecart behaviour is enabled.
+- Updated to Minecraft 26.4.1.
